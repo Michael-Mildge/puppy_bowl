@@ -8,5 +8,31 @@
   </head>
   <body>
     <div id="app"></div>
-  </body>
+      <h1>Welcome to the Puppy Bowl!</h1>
+
+      <div class="container">
+        <!-- Roster list -->
+        <section class="roster">
+          <h2>All the Puppies</h2>
+          <div id="roster-list" class="roster-grid"></div>
+        </section>
+
+        <!-- Puppy Details -->
+         <section id="details">
+            <h2>Puppy Details</h2>
+            <div id="details-content">
+              <!-- JS will populate this section -->
+            </div>
+         </section>
+      </div>
+
+      <!-- New Puppy Form  -->
+      <section id="add_form">
+        <h2>Add a New Puppy</h2>
+        <form id="puppy-form">
+          <label>name: <input type="text" id="name" name="name" required /></label>
+          <label>breed: <input type="text" id="breed" name="breed" required /></label>
+          <button type="submit">Add Puppy</button>
+        </form>
+    </body>
 </html>
