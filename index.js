@@ -1,11 +1,16 @@
 // === Constants ===
 const BASE = "https://fsa-puppy-bowl.herokuapp.com/api";
 const COHORT = "2605-ftb-ct-web-pt-mike"; // Make sure to change this!
-const API = BASE + COHORT;
+const API = BASE + "/" + COHORT;
 async function init() {
-    const player = await fetchPlayers();
+    try {console.log("Initialize")
+    const players  = await fetchPlayers();
     renderRoster(players);
     setupFormListener();
+    console.log("App initizlized successfully!");
+    } catch (error) {
+        console.error("Failed to initialize:", error);
+    }
 }
 
 async function fetchPlayers() {
@@ -29,9 +34,60 @@ function renderRoster(players) {
     rosterList.innerHTML = "";
 
     players.forEach(player => {
-        const card = createPlayerCard(player);
+        const card = createPlayerCard(players);
         rosterList.appendChild(card);
     });
 }
 
+function createPlayerCard(player) {
+    const card = document.createElement("div");
+    card.className = "player-card";
+
+    card.innerHTML = `
+    <img src="${player.imageUrl || 'https://via.placeholder.com/150?text=No+Image'}"
+        alt="${player.name}">
+    <h3>${player.name}</h3>
+ `;
+
+ card.addEventListener("click", () => {
+    selectPlayer(player);
+ });
+
+ return card;
+}
+
+function selectPlayer(player) {
+    selectedPlayer = player;
+    renderDetails(player);
+}
+
+function renderDetails(player) {
+    const detailsContent = document.getElementById("details-content");
+
+    if (!player) {
+        detailsContent.innerHTML = "<p>Please select a puppy from the roster.</p>";
+        return;
+    }
+
+    const teamName = player.teamId ? `Team ${player.teamId}` : "Unassigned";
+
+    detailsContent.innerHTML = `
+    <h3>${player.name}</h3>
+    <img src="$player.imageUrl || 'https://via.placeholder.com/300?text=No+Image'}"
+        alt="${player.name}" style="max-width:100%;">
+    <p><strong>ID:</strong> ${player.id}</p>
+    <p><strong>Breed:</strong> ${player.breed}</p>
+    <p><strong>Status:</strong> ${player.status}</p>
+    <p><strong>Team:</strong ${teamName}</p>
+
+    <button id="remove-btn">Remove from Roster</button>
+    `;
+
+    document.getElementById("remove-btn").addEventListener("click", () => {
+        removePuppy(player.id);
+    });
+}
+
 let selectedPlayer = null;
+
+document.addEventListener("DOMContentLoaded", init);
