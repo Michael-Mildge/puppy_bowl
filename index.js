@@ -34,9 +34,9 @@ async function fetchPlayers() {
 
 async function addPuppy(name, breed)    {
     try {
-        const response = await fetch(`{$API}/players`, {
+        const response = await fetch(`${API}/players`, {
             method: "POST",
-            headers: { "Content-Type": "aplication/json" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 name: name,
                 breed: breed
@@ -55,6 +55,25 @@ async function addPuppy(name, breed)    {
     }
 }
 
+async function removePuppy(id)  {
+    try {
+        const response = await fetch(`${API}/players/${id}`, {
+            method: "DELETE"
+        });
+        const result = await response.json();
+
+        if (result.success) {
+            const updatedPlayers = await fetchPlayers();
+            renderRoster(updatedPlayers);
+            selectedPlayer = null;
+            renderDetails(null);
+        } else {
+            console.error("Failed to remove puppy");
+        }
+    } catch (error) {
+        console.error("Error removing puppy:", error);
+    }
+}
 
 function renderRoster(players) {
     const rosterList = document.getElementById("roster-list");
