@@ -23,3 +23,15 @@ async function fetchPlayers() {
         return []
     }
 }
+
+function renderRoster(players) {
+    const rosterList = document.getElementById("roster-list");
+    rosterList.innerHTML = "";
+
+    players.forEach(player => {
+        const card = createPlayerCard(player);
+        rosterList.appendChild(card);
+    });
+}
+
+let selectedPlayer = null;
